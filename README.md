@@ -1,22 +1,22 @@
-# FocusLedger (macOS Menu Bar Time Tracker)
+# Career Ledger (macOS Menu Bar Time Tracker)
 
-FocusLedger is a lightweight macOS menu bar app for tracking how you spend time across custom work modes.
+Career Ledger is a personalized FocusLedger build for tracking how you spend time across custom work modes.
 
 ## Categories (default)
-- Research 🔬
-- Study 🧠
-- Coding 💻
+- Career Prep 🎯
+- cozycoding 🧑‍💻
 - FOMO 📱
-- Rest 🛌 (default on first launch)
+- rest 🛌 (default on first launch)
+- shopping 🛍️
 
 You can switch category with one click from the menu bar.
 
 ## Menu Bar Display
 Example:
 
-`🔬 00:12 | Σ 01:34 | ΣΣ 12:48`
+`🎯 00:12 | Σ 01:34 | ΣΣ 12:48`
 
-- First (`🔬 00:12`): current session time for the active category
+- First (`🎯 00:12`): current session time for the active category
 - Second (`Σ 01:34`): today's total time for the active category
 - Third (`ΣΣ 12:48`): all-time active tracked time
 
@@ -37,8 +37,8 @@ Example:
 
 ### 1) Clone the repo
 ```bash
-git clone https://github.com/Threedv/focusledger.git
-cd focusledger
+git clone https://github.com/youngsamang/career-ledger.git
+cd career-ledger
 ```
 
 ### 2) Run
@@ -62,18 +62,18 @@ cd focusledger
 ```
 
 This installs a LaunchAgent:
-- `~/Library/LaunchAgents/com.bob.focusledger.plist`
+- `~/Library/LaunchAgents/com.youngsamang.career-ledger.plist`
 
 To restart it manually:
 ```bash
-launchctl kickstart -k gui/$(id -u)/com.bob.focusledger
+launchctl kickstart -k gui/$(id -u)/com.youngsamang.career-ledger
 ```
 
 ---
 
 ## Data Storage
 
-FocusLedger stores state/logs here:
+Career Ledger stores state/logs here:
 - `~/.focusledger/state.json`
 - `~/.focusledger/events.jsonl`
 

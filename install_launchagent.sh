@@ -2,7 +2,8 @@
 set -euo pipefail
 APP_DIR="$(cd "$(dirname "$0")" && pwd)"
 PLIST_DIR="$HOME/Library/LaunchAgents"
-PLIST_PATH="$PLIST_DIR/com.bob.focusledger.plist"
+PLIST_PATH="$PLIST_DIR/com.youngsamang.career-ledger.plist"
+OLD_PLIST_PATH="$PLIST_DIR/com.bob.focusledger.plist"
 
 mkdir -p "$PLIST_DIR"
 
@@ -12,7 +13,7 @@ cat > "$PLIST_PATH" <<EOF
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.bob.focusledger</string>
+  <string>com.youngsamang.career-ledger</string>
   <key>ProgramArguments</key>
   <array>
     <string>/bin/zsh</string>
@@ -31,6 +32,8 @@ cat > "$PLIST_PATH" <<EOF
 </plist>
 EOF
 
+launchctl unload "$OLD_PLIST_PATH" >/dev/null 2>&1 || true
+rm -f "$OLD_PLIST_PATH"
 launchctl unload "$PLIST_PATH" >/dev/null 2>&1 || true
 launchctl load "$PLIST_PATH"
 echo "Installed and started: $PLIST_PATH"

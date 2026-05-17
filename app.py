@@ -8,13 +8,13 @@ from typing import Dict, List
 
 import rumps
 
-APP_NAME = "FocusLedger"
+APP_NAME = "Career Ledger"
 BASE_DIR = Path.home() / ".focusledger"
 STATE_PATH = BASE_DIR / "state.json"
 LOG_PATH = BASE_DIR / "events.jsonl"
 
-CATEGORIES = ["Research", "Study", "Coding", "FOMO", "Rest"]
-DEFAULT_CATEGORY = "Rest"
+CATEGORIES = ["Career Prep", "cozycoding", "FOMO", "rest", "shopping"]
+DEFAULT_CATEGORY = "rest"
 SLEEP_GAP_SECONDS = 10  # treat large tick gaps as sleep/closed-lid time
 
 
@@ -66,7 +66,11 @@ class FocusLedger(rumps.App):
     def _load_or_init_state(self) -> State:
         if STATE_PATH.exists():
             data = json.loads(STATE_PATH.read_text())
-            return State(**data)
+            st = State(**data)
+            if st.current_category not in CATEGORIES:
+                st.current_category = DEFAULT_CATEGORY
+                self._save_state(st)
+            return st
 
         t = now_local().isoformat()
         st = State(
@@ -251,11 +255,11 @@ class FocusLedger(rumps.App):
         active = fmt_hm(self._active_today_seconds())
 
         short = {
-            "Research": "🔬",
-            "Study": "🧠",
-            "Coding": "💻",
+            "Career Prep": "🎯",
+            "cozycoding": "🧑‍💻",
             "FOMO": "📱",
-            "Rest": "🛌",
+            "rest": "🛌",
+            "shopping": "🛍️",
         }.get(cur, "❓")
 
         self.title = f"{short} {seg} | Σ {today_cur} | ΣΣ {active}"
